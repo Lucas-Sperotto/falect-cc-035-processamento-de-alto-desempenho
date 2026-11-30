@@ -1,0 +1,24 @@
+name: EAD 03 MPI
+on:
+  push:
+    paths: ['src/mpi/**', 'src/cuda/**', 'scripts/run_mpi_cuda.sh', '.github/workflows/ead03-mpi.yml']
+  pull_request:
+    paths: ['src/mpi/**', 'src/cuda/**', 'scripts/run_mpi_cuda.sh', '.github/workflows/ead03-mpi.yml']
+permissions:
+  contents: read
+jobs:
+  mpi:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y openmpi-bin libopenmpi-dev
+      - name: Validar sintaxe e execucao MPI
+        shell: bash
+        run: |
+          bash -n scripts/run_mpi_cuda.sh
+          PROCESSES=4 bash scripts/run_mpi_cuda.sh 2>&1 | tee build-ead03.log
+          grep -Fx 'MPI_STATUS=OK' build-ead03.log
+          grep -Fx 'Validacao da comunicacao: OK' build-ead03.log
+          test "$(grep -Fc 'Validacao da reducao: OK' build-ead03.log)" -eq 2
+          grep -E '^CUDA_STATUS=(OK|NAO_EXECUTADO)' build-ead03.log
+          if PROCESSES=0 bash scripts/run_mpi_cuda.sh; then exit 1; fi

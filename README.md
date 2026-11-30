@@ -14,6 +14,7 @@ Este repositório reúne orientações, materiais, exemplos e atividades da disc
 - [Política de GitHub](POLITICA_GITHUB.md)
 - [Política de uso de IA](POLITICA_IA.md)
 - [EAD 01 — preparação do ambiente](ead/EAD_01_PREPARACAO_AMBIENTE_DESENVOLVIMENTO.md)
+- [EAD 03 — MPI e CUDA](ead/EAD_03_MPI_CUDA.md)
 - [Códigos-fonte](src/README.md)
 - [Threads, MIMD e Fork–Join](src/threads/README.md)
 

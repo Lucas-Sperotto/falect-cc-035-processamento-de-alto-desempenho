@@ -26,6 +26,9 @@ perf.data*
 
 # Entregas e diagnósticos locais
 diagnostico-ambiente-pad.txt
+resultado-ead03.txt
+respostas-ead03.txt
+build-ead03.log
 entregas-sigaa/
 relatorio-sigaa*.pdf
 
